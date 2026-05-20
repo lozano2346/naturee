@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>NATURA</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family: 'Poppins', sans-serif;
+            background:#f9f7f2;
+            color:#333;
+        }
+
+        a{
+            text-decoration:none;
+            color:inherit;
+        }
+
+        .container{
+            width:90%;
+            max-width:1300px;
+            margin:auto;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        header{
+            border-bottom:1px solid #ccc;
+            background:#fffdf9;
+        }
+
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 0;
+        }
+
+        .logo{
+            display:flex;
+            align-items:center;
+            gap:12px;
+        }
+
+        .logo-icon{
+            font-size:35px;
+        }
+
+        .logo h1{
+            font-size:32px;
+            font-family: 'Patrick Hand', cursive;
+        }
+
+        .logo p{
+            font-size:14px;
+            color:#666;
+        }
+
+        nav{
+            display:flex;
+            gap:40px;
+        }
+
+        nav a{
+            font-size:17px;
+            transition:0.3s;
+        }
+
+        nav a:hover{
+            color:#5f8d4e;
+        }
+
+        .btn{
+            padding:12px 28px;
+            border:2px solid #444;
+            border-radius:15px;
+            background:transparent;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#5f8d4e;
+            color:white;
+            border-color:#5f8d4e;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:40px;
+            padding:70px 0;
+        }
+
+        .hero-text{
+            flex:1;
+        }
+
+        .hero-text h2{
+            font-family: 'Patrick Hand', cursive;
+            font-size:70px;
+            line-height:1.1;
+            margin-bottom:20px;
+        }
+
+        .hero-text p{
+            font-size:18px;
+            line-height:1.8;
+            margin-bottom:30px;
+            color:#555;
+        }
+
+        .hero-image{
+            flex:1;
+        }
+
+        .hero-image img{
+            width:100%;
+            border-radius:20px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .hero-btn{
+            display:inline-block;
+            padding:15px 35px;
+            border:2px solid #444;
+            border-radius:14px;
+            transition:0.3s;
+        }
+
+        .hero-btn:hover{
+            background:#5f8d4e;
+            color:white;
+            border-color:#5f8d4e;
+        }
+
+        /* ================= SECTION TITLE ================= */
+
+        .section-title{
+            text-align:center;
+            margin:40px 0;
+        }
+
+        .section-title h3{
+            font-family: 'Patrick Hand', cursive;
+            font-size:45px;
+        }
+
+        /* ================= CARDS ================= */
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:25px;
+            margin-bottom:70px;
+        }
+
+        .card{
+            background:white;
+            border:1px solid #ddd;
+            padding:40px 25px;
+            border-radius:20px;
+            text-align:center;
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        .card-icon{
+            font-size:45px;
+            margin-bottom:20px;
+        }
+
+        .card h4{
+            font-size:25px;
+            margin-bottom:15px;
+            font-family: 'Patrick Hand', cursive;
+        }
+
+        .card p{
+            color:#666;
+            margin-bottom:20px;
+        }
+
+        .arrow{
+            font-size:25px;
+            color:#5f8d4e;
+        }
+
+        /* ================= BLOG ================= */
+
+        .blog-header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:30px;
+        }
+
+        .blog-header h3{
+            font-size:45px;
+            font-family: 'Patrick Hand', cursive;
+        }
+
+        .blog-container{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:30px;
+            margin-bottom:80px;
+        }
+
+        .blog-card{
+            background:white;
+            border-radius:20px;
+            overflow:hidden;
+            border:1px solid #ddd;
+            transition:0.3s;
+        }
+
+        .blog-card:hover{
+            transform:translateY(-8px);
+        }
+
+        .blog-card img{
+            width:100%;
+            height:220px;
+            object-fit:cover;
+        }
+
+        .blog-content{
+            padding:25px;
+        }
+
+        .blog-content h4{
+            font-size:26px;
+            margin-bottom:15px;
+            font-family: 'Patrick Hand', cursive;
+        }
+
+        .blog-content span{
+            color:#777;
+            font-size:14px;
+        }
+
+        .blog-content p{
+            margin:15px 0;
+            color:#555;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer{
+            background:#f0ece3;
+            padding:60px 0 20px;
+            border-top:1px solid #ccc;
+        }
+
+        .footer-content{
+            display:grid;
+            grid-template-columns:2fr 1fr 1fr 1fr;
+            gap:40px;
+            margin-bottom:40px;
+        }
+
+        .footer-content h4{
+            margin-bottom:20px;
+            font-size:22px;
+        }
+
+        .footer-content ul{
+            list-style:none;
+        }
+
+        .footer-content ul li{
+            margin-bottom:12px;
+        }
+
+        .newsletter input{
+            width:100%;
+            padding:14px;
+            border:1px solid #aaa;
+            border-radius:10px;
+            margin-top:15px;
+        }
+
+        .copyright{
+            text-align:center;
+            padding-top:20px;
+            border-top:1px solid #ccc;
+            color:#666;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:1000px){
+
+            .hero{
+                flex-direction:column;
+            }
+
+            .cards{
+                grid-template-columns:repeat(2,1fr);
+            }
+
+            .blog-container{
+                grid-template-columns:1fr;
+            }
+
+            .footer-content{
+                grid-template-columns:1fr 1fr;
+            }
+        }
+
+        @media(max-width:700px){
+
+            .navbar{
+                flex-direction:column;
+                gap:20px;
+            }
+
+            nav{
+                flex-wrap:wrap;
+                justify-content:center;
+                gap:20px;
+            }
+
+            .hero-text h2{
+                font-size:50px;
+            }
+
+            .cards{
+                grid-template-columns:1fr;
+            }
+
+            .footer-content{
+                grid-template-columns:1fr;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+        <div class="container navbar">
+
+            <div class="logo">
+                <div class="logo-icon">🌿</div>
+
+                <div>
+                    <h1>NATURA</h1>
+                    <p>Conecta con lo natural</p>
+                </div>
+            </div>
+
+            <nav>
+                <a href="#">Inicio</a>
+                <a href="#">Sobre nosotros</a>
+                <a href="#">Naturaleza</a>
+                <a href="#">Blog</a>
+                <a href="#">Contacto</a>
+            </nav>
+
+            <button class="btn">Únete 🍃</button>
+
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="container hero">
+
+        <div class="hero-text">
+
+            <h2>La naturaleza <br> es vida 🍃</h2>
+
+            <p>
+                Descubre la belleza del mundo natural,
+                aprende, cuida y protege nuestro planeta.
+            </p>
+
+            <a href="#" class="hero-btn">
+                Descubre más →
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1400&auto=format&fit=crop" alt="Naturaleza">
+        </div>
+
+    </section>
+
+    <!-- ================= CATEGORIAS ================= -->
+
+    <section class="container">
+
+        <div class="section-title">
+            <h3>Explora la naturaleza 🍃</h3>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-icon">⛰️</div>
+                <h4>Paisajes</h4>
+                <p>Conoce los paisajes más increíbles del planeta.</p>
+                <div class="arrow">→</div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🍃</div>
+                <h4>Biodiversidad</h4>
+                <p>Descubre la flora y fauna que nos rodea.</p>
+                <div class="arrow">→</div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🌎</div>
+                <h4>Sostenibilidad</h4>
+                <p>Aprende cómo cuidar nuestro hogar.</p>
+                <div class="arrow">→</div>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📷</div>
+                <h4>Galería</h4>
+                <p>Fotos que inspiran y conectan.</p>
+                <div class="arrow">→</div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= BLOG ================= -->
+
+    <section class="container">
+
+        <div class="blog-header">
+            <h3>Blog 🍃</h3>
+            <a href="#">Ver todos →</a>
+        </div>
+
+        <div class="blog-container">
+
+            <div class="blog-card">
+
+                <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=1200&auto=format&fit=crop">
+
+                <div class="blog-content">
+                    <h4>La importancia de los bosques</h4>
+                    <span>25 Mayo 2024</span>
+
+                    <p>
+                        Descubre por qué los bosques son esenciales para la vida.
+                    </p>
+
+                    <a href="#">Leer más →</a>
+                </div>
+
+            </div>
+
+            <div class="blog-card">
+
+                <img src="https://images.unsplash.com/photo-1493815793585-d94ccbc86df8?q=80&w=1200&auto=format&fit=crop">
+
+                <div class="blog-content">
+                    <h4>5 tips para vivir sostenible</h4>
+                    <span>18 Mayo 2024</span>
+
+                    <p>
+                        Pequeños cambios que ayudan al planeta cada día.
+                    </p>
+
+                    <a href="#">Leer más →</a>
+                </div>
+
+            </div>
+
+            <div class="blog-card">
+
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop">
+
+                <div class="blog-content">
+                    <h4>Lugares naturales que debes visitar</h4>
+                    <span>10 Mayo 2024</span>
+
+                    <p>
+                        Explora destinos increíbles llenos de naturaleza.
+                    </p>
+
+                    <a href="#">Leer más →</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="container footer-content">
+
+            <div>
+                <h4>🌿 NATURA</h4>
+
+                <p>
+                    “Cuidemos la naturaleza,
+                    es el único hogar que tenemos.”
+                </p>
+            </div>
+
+            <div>
+                <h4>Navegación</h4>
+
+                <ul>
+                    <li>Inicio</li>
+                    <li>Sobre nosotros</li>
+                    <li>Naturaleza</li>
+                    <li>Blog</li>
+                    <li>Contacto</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Recursos</h4>
+
+                <ul>
+                    <li>Guías</li>
+                    <li>Consejos</li>
+                    <li>Preguntas frecuentes</li>
+                    <li>Descargas</li>
+                </ul>
+            </div>
+
+            <div class="newsletter">
+
+                <h4>Newsletter</h4>
+
+                <p>
+                    Recibe noticias y consejos sobre naturaleza.
+                </p>
+
+                <input type="email" placeholder="Tu correo electrónico">
+
+            </div>
+
+        </div>
+
+        <div class="container copyright">
+            © 2024 Natura. Todos los derechos reservados.
+        </div>
+
+    </footer>
+
+</body>
+</html>
